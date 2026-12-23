@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+	<header>
+		<h1>¡Bienvenido al CRM del Colegio Altair!</h1>
+	</header>
+	<main>
+		<h2>Inicio de sesión</h2>
+			<form th:action = "@{/Login}" th:method = "post">
+				<p>Usuario:</p>
+				<input type = "text" id = "usuario" name = "usuario"></input>
+				<p>Contraseña:</p>
+				<input type = "password" id = "contrasenia" name = "contrasenia"></input><br>
+				<button type = "submit">Guardar</button>
+			</form>
+	</main>
+</body>
+</html>

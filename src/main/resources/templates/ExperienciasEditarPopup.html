@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Editar experiencia</title>
+<link rel="stylesheet" th:href="@{/css/FormacionesPopup.css}">
+</head>
+<body>
+
+<dialog open>
+	<header>
+    	<h2>Editar experiencia</h2>
+    </header>
+    <main>
+    	<form th:action="@{/editarExperiencia}" method="post">
+        	<input type="hidden" name="id_experiencia" th:value="${experiencia.id_experiencia}">
+		        <p>Puesto: <input type="text" name="puesto" th:value="${experiencia.puesto}" required></p>
+		        <p>Empresa: <input type="text" name="nombreEmpresa" th:value="${experiencia.nombreEmpresa}" required></p>
+		        <p>Fecha de inicio: <input type="date" name="inicioFecha" th:value="${experiencia.inicioFecha}" required></p>
+		        <p>Fecha de finalización: <input type="date" name="finFecha" th:value="${experiencia.finFecha}" required></p>
+		        	<button type="submit">Guardar cambios</button>
+	    </form>
+    	<form method="get" th:action="@{/Curriculum}">
+        	<button type="submit">Cerrar</button>
+    	</form>
+    </main>
+	</dialog>
+</body>
+</html>

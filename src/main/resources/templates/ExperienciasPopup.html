@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Nueva experiencia</title>
+<link rel="stylesheet" th:href="@{/css/ExperienciasPopup.css}">
+</head>
+<body>
+    <dialog open>
+    	<header>
+        	<h2>Nueva experiencia</h2>
+        </header>
+        <main>
+	        <form th:action="@{/nuevaExperiencia}" method="post">
+	            <p>Puesto: <input type="text" name="puesto" required></p>
+	            <p>Empresa: <input type="text" name="nombreEmpresa" required></p>
+	            <p>Fecha de inicio: <input type="date" name="inicioFecha" required></p>
+	            <p>Fecha de finalización: <input type="date" name="finFecha" required></p>
+	            	<button type="submit">Añadir</button>
+	        </form>
+	        <form method="get" th:action="@{/Curriculum}">
+	            <button type="submit">Cerrar</button>
+	        </form>
+		</main>
+    </dialog>
+</body>
+</html>

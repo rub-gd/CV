@@ -1,0 +1,58 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-image: url("../img/login-altair.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+header {
+	margin-top: 270px;
+	text-align: center;
+	color: white;
+}
+
+h2 {
+	width: 400px;
+	margin-top: 80px;
+  	margin-bottom: 0;
+  	margin-left: auto;
+  	margin-right: auto;
+	border: 2px solid #005a9c;
+	background-color: #005a9c;
+	padding: 10px;
+	color: white;
+}
+
+
+form {
+  	width: 400px;
+  	margin-left: auto;
+  	margin-right: auto;
+  	border: 2px solid #005a9c;
+  	background-color: white;
+  	border-top: none;
+  	padding: 20px;
+}
+
+form p {
+	color: #005a9c;
+}
+
+form input {
+	color: #005a9c;
+	background-color: #c0c0c0;
+}
+
+form button {
+	margin-top: 20px;
+	margin-left: 300px;
+	color: white;
+	background-color: #005a9c;
+}
+```[cite: 1, 14]

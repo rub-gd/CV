@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Editar formación</title>
+<link rel="stylesheet" th:href="@{/css/FormacionesPopup.css}">
+</head>
+<body>
+    <dialog open>
+    	<header>
+        	<h2>Editar formación</h2>
+        </header>
+        <main>
+        	<form th:action="@{/editarFormacion}" method="post">
+            	<input type="hidden" name="id_formacion" th:value="${formacion.id_formacion}">
+		            <p>Título: <input type="text" name="titulo" th:value="${formacion.titulo}" required></p>
+		            <p>Lugar cursado: <input type="text" name="lugarCursado" th:value="${formacion.lugarCursado}" required></p>
+		            <p>Fecha de inicio: <input type="date" name="inicioFecha" th:value="${formacion.inicioFecha}" required></p>
+		            <p>Fecha de finalización: <input type="date" name="finFecha" th:value="${formacion.finFecha}" required></p>
+		            	<button type="submit">Guardar cambios</button>
+        	</form>
+        	<form method="get" th:action="@{/Curriculum}">
+            	<button type="submit">Cerrar</button>
+        	</form>
+        </main>
+    </dialog>
+
+</body>
+</html>

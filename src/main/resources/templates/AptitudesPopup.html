@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Nueva aptitud</title>
+<link rel="stylesheet" th:href="@{/css/AptitudesPopup.css}">
+</head>
+<body>
+	<dialog open>
+		<header>
+			<h2>Nueva aptitud</h2>
+		</header>
+		<main>
+			<form th:action="@{/nuevaAptitud}" method="post">
+	        	<p>Aptitud:<input type="text" name="nombreAptitud" required></p>
+	        		<button type="submit">Añadir</button>
+		    </form>
+		    <form method="get" th:action="@{/Curriculum}">
+		        <button type="submit">Cerrar</button>
+		    </form>
+		</main>
+	</dialog>
+
+</body>
+</html>

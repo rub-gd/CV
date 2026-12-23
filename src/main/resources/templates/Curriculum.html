@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Currículum</title>
+<link rel="stylesheet" th:href="@{/css/Curriculum.css}">
+</head>
+<body>
+	<header>
+		<h1>¡Bienvenido al apartado Currículum!</h1>
+	</header>
+	<main>
+		<section class = "bloqueDatos">
+			<h2>Datos del alumno</h2>
+				<section  class = "datosp">
+					<p>Nombre: <span th:text="${nombre}"></span></p>
+					<p>Apellidos: <span th:text="${apellidos}"></span></p>
+					<p>DNI: <span th:text="${dni}" ></span></p>
+					<p>Nombre de usuario: <span th:text="${usuario}"></span></p>
+					<p>Edad: <span th:text="${edad}"></span></p>
+					<p>Fecha de nacimiento: <span th:text="${fechaDeNacimiento}"></span></p>
+				</section>
+		</section>
+		<section class = "bloqueAptitudes">
+			<h2>Aptitudes</h2>
+				<form th:action="@{/mostrarNuevaAptitud}" method="get" class="form-anadir">
+		    		<button type="submit">Añadir aptitud</button>
+				</form>
+					<ul>
+					    <li th:each="aptitud : ${aptitudes}">
+					        <span th:text="${aptitud.nombreAptitud}"></span>
+							<form th:action="@{/mostrarEditarAptitud}" method="get">
+								<input type="hidden" name="id_aptitudes" th:value="${aptitud.id_aptitudes}">
+								    <button type="submit">Editar</button>
+							</form>
+					        <form th:action="@{/eliminarAptitudes}" method="post">
+					            <input type="hidden" name="id_aptitudes" th:value="${aptitud.id_aptitudes}">
+					            <button type="submit">Eliminar</button>
+					        </form>
+					    </li>
+					</ul>
+		</section>
+		<section class = "bloqueFormacion">
+			<h2>Formación</h2>
+				<form th:action="@{/mostrarNuevaFormacion}" method="get" class="form-anadir">
+		    		<button type="submit">Añadir formación</button>
+				</form>
+					<ul>
+					    <li th:each="formacion : ${formaciones}">
+							<p>Título: <span th:text="${formacion.titulo}"></span></p>
+							<p>Lugar de cursado: <span th:text="${formacion.lugarCursado}"></span></p>
+							<p>Fecha de inicio: <span th:text="${formacion.inicioFecha}"></span></p>
+				        	<p>Fecha de finalización: <span th:text="${formacion.finFecha}"></span></p>
+				        		<form th:action="@{/mostrarEditarFormacion}" method="get">
+			    					<input type="hidden" name="id_formacion" th:value="${formacion.id_formacion}">
+			    						<button type="submit">Editar</button>
+								</form>
+						        <form th:action="@{/eliminarFormacion}" method="post">
+						            <input type="hidden" name="id_formacion" th:value="${formacion.id_formacion}">
+						            <button type="submit">Eliminar</button>
+						        </form>
+					    </li>
+					</ul>
+		</section>
+		<section class = "bloqueFormacionComplementaria">
+			<h2>Formación complementaria</h2>
+				<form th:action="@{/mostrarNuevaFormacionComplementaria}" method="get" class="form-anadir">
+		    		<button type="submit">Añadir formación complementaria</button>
+				</form>
+					<ul>
+					    <li th:each="formacionComplementaria : ${formacionesComplementarias}">
+					    	<p>Título: <span th:text="${formacionComplementaria.tituloComplementaria}"></span></p>
+							<p>Lugar de cursado: <span th:text="${formacionComplementaria.lugarCursadoComplementaria}"></span></p>
+							<p>Fecha de inicio: <span th:text="${formacionComplementaria.inicioFechaComplementaria}"></span></p>
+							<p>Fecha de finalización: <span th:text="${formacionComplementaria.finFechaComplementaria}"></span></p>
+								<form th:action="@{/mostrarEditarFormacionComplementaria}" method="get">
+		    						<input type="hidden" name="id_formacionComplementaria" th:value="${formacionComplementaria.id_formacionComplementaria}">
+		    							<button type="submit">Editar</button>
+								</form>
+						        <form th:action="@{/eliminarFormacionComplementaria}" method="post">
+						            <input type="hidden" name="id_formacionComplementaria" th:value="${formacionComplementaria.id_formacionComplementaria}">
+						            <button type="submit">Eliminar</button>
+						        </form>
+			    		</li>
+					</ul>
+		</section>
+		<section class = "bloqueExperiencias">
+			<h2>Experiencias</h2>
+				<form th:action="@{/mostrarNuevaExperiencia}" method="get" class="form-anadir">
+		    		<button type="submit">Añadir experiencia</button>
+				</form>
+					<ul>
+					    <li th:each="experiencia : ${experiencias}">
+							<p>Puesto: <span th:text="${experiencia.puesto}"></span></p>
+							<p>Empresa: <span th:text="${experiencia.nombreEmpresa}"></span></p>
+							<p>Fecha de inicio: <span th:text="${experiencia.inicioFecha}"></span></p>
+							<p>Fecha de finalización: <span th:text="${experiencia.finFecha}"></span></p>
+								<form th:action="@{/mostrarEditarExperiencia}" method="get">
+			    					<input type="hidden" name="id_experiencia" th:value="${experiencia.id_experiencia}">
+			    						<button type="submit">Editar</button>
+								</form>
+						        <form th:action="@{/eliminarExperiencia}" method="post">
+						            <input type="hidden" name="id_experiencia" th:value="${experiencia.id_experiencia}">
+						            <button type="submit">Eliminar</button>
+						        </form>
+					    </li>
+					</ul>
+		</section>
+	</main>
+</body>
+</html>

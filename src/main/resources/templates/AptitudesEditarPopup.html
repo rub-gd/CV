@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Editar aptitud</title>
+<link rel="stylesheet" th:href="@{/css/AptitudesEditarPopup.css}">
+</head>
+<body>
+    <dialog open>
+    	<header>
+        	<h2>Editar aptitud</h2>
+	    </header>
+	    <main>
+	        <form th:action="@{/editarAptitud}" method="post">
+	            <input type="hidden" name="id_aptitudes" th:value="${aptitud.id_aptitudes}">
+		            <p>Aptitud: <input type="text" name="nombreAptitud" th:value="${aptitud.nombreAptitud}"required></p>
+		            	<button type="submit">Guardar cambios</button>
+	        </form>
+	        <form method="get" th:action="@{/Curriculum}">
+	            <button type="submit">Cerrar</button>
+	        </form>
+		</main>
+    </dialog>
+</body>
+</html>

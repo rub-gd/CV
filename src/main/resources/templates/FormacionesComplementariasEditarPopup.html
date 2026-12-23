@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Editar formación complementaria</title>
+<link rel="stylesheet" th:href="@{/css/FormacionesComplementariasEditarPopup.css}">
+</head>
+<body>
+	<dialog open>
+		<header>
+	    	<h2>Editar formación complementaria</h2>
+	    </header>
+	    <main>
+	    	<form th:action="@{/editarFormacionComplementaria}" method="post">
+	        	<input type="hidden" name="id_formacionComplementaria" th:value="${formacionComplementaria.id_formacionComplementaria}">
+		        	<p>Título: <input type="text" name="tituloComplementaria" th:value="${formacionComplementaria.tituloComplementaria}" required></p>
+		        	<p>Lugar cursado: <input type="text" name="lugarCursadoComplementaria" th:value="${formacionComplementaria.lugarCursadoComplementaria}" required></p>
+		        	<p>Fecha de inicio: <input type="date" name="inicioFechaComplementaria" th:value="${formacionComplementaria.inicioFechaComplementaria}" required></p>
+		        	<p>Fecha de finalización: <input type="date" name="finFechaComplementaria" th:value="${formacionComplementaria.finFechaComplementaria}" required></p>
+	        			<button type="submit">Guardar cambios</button>
+	    	</form>
+	    	<form method="get" th:action="@{/Curriculum}">
+	        	<button type="submit">Cerrar</button>
+	    	</form>
+	    </main>
+	</dialog>
+</body>
+</html>
